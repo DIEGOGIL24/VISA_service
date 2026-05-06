@@ -57,8 +57,8 @@ async function main() {
       console.log(`Servicio Visa corriendo en puerto ${PORT}`)
     })
   } catch (err) {
-    console.error('❌ No se pudo conectar a PostgreSQL:', err.message)
-    console.error('Asegúrate de que Docker esté corriendo: docker compose up -d')
+    console.error('X No se pudo conectar a PostgreSQL:', err.message)
+    console.error('Asegúrar Docker corriendo: docker compose up -d')
     process.exit(1)
   }
 }
