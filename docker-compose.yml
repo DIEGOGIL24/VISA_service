@@ -1,0 +1,17 @@
+services:
+  postgres-visa:
+    image: postgres:16-alpine
+    container_name: postgres_visa
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: visa_user
+      POSTGRES_PASSWORD: visa_pass
+      POSTGRES_DB: visa_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_visa_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  postgres_visa_data:
